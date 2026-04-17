@@ -1,0 +1,742 @@
+{
+  "topics": [
+    {
+      "id": "1",
+      "title": "Basic Signal Concepts",
+      "content": "A signal can be represented as a function of time g(t). In many communication systems, signals are represented using complex exponentials:\ng(t) = e^{j\\omega t}",
+      "theory": "Signals are the fundamental carriers of information in any communication system. A signal is represented mathematically as a function of time, denoted as g(t). In the study of Analog and Digital Communications (ADC), we frequently use **Complex Exponentials** (Euler's identity) to represent sinusoidal signals because they simplify the math of modulation and filtering.\n\nKey Concepts:\n• **Continuous-Time vs Discrete-Time**: Signals can exist either at every instant of time or at specific intervals.\n• **Complex Representation**: Using e^{j\\omega t} = cos(\\omega t) + j sin(\\omega t) allows us to treat amplitude and phase as a single mathematical entity.\n\nPractical Significance: Understanding basic signal representation is the first step toward analyzing how signals travel through cables, air, or fiber optics."
+    },
+    {
+      "id": "1.1",
+      "title": "Inner Product of Signals",
+      "content": "The inner product between two signals is defined as:\n\u27e8x, y\u27e9 = \\int x(t)y^*(t)dt",
+      "theory": "The **Inner Product** is a mathematical measure of similarity between two signals. If you think of signals as vectors in an infinite-dimensional space, the inner product is analogous to the 'dot product' in geometry.\n\nIntuition:\n• If the inner product is zero, the signals are **Orthogonal** (completely independent).\n• If the inner product is high, the signals are very similar.\n\nThis concept is crucial for receivers in communication systems, where we use 'correlation' (a form of inner product) to detect if a specific known signal was transmitted."
+    },
+    {
+      "id": "1.2",
+      "title": "Energy of Signal",
+      "content": "The energy of a signal is:\nE = \\int |g(t)|^2 dt",
+      "theory": "Signal Energy represents the total 'work' or physical energy contained within a signal over its entire duration. For a signal g(t), it is calculated by integrating the square of its magnitude.\n\nClassification:\n• **Energy Signals**: Signals with finite total energy (E < \\infty). These are typically non-periodic pulses that die out over time.\n• **Power Signals**: Signals with infinite energy but finite average power (like periodic sines).\n\nIn communication, we strive to maximize the 'Signal-to-Noise Ratio' (SNR) by ensuring enough energy is packed into the information-bearing portion of the signal."
+    },
+    {
+      "id": "2",
+      "title": "Correlation",
+      "content": "Correlation is used to measure similarity between signals.",
+      "theory": "Correlation is arguably the most important operation in signal processing. It quantifies how much one signal 'looks like' another. It is used in everything from GPS (matching satellite codes) to Radar (measuring time-of-flight).\n\nThere are two main types:\n1. **Cross-correlation**: Comparing two different signals.\n2. **Auto-correlation**: Comparing a signal with a delayed version of itself."
+    },
+    {
+      "id": "2.1",
+      "title": "Cross-Correlation",
+      "content": "Rxy = \\int x(t)y(t)dt",
+      "theory": "Cross-correlation measures the degree of similarity between two different signals, x(t) and y(t), as a function of time-lag. This is used in 'Matched Filters' to detect signals buried in noise.\n\nApplications:\n• **Pattern Matching**: Finding a known pulse in a noisy channel.\n• **Time Delay Estimation**: Measuring the time it takes for a signal to travel between two sensors."
+    },
+    {
+      "id": "2.2",
+      "title": "Auto-Correlation",
+      "content": "Rxx = \\int x(t)x(t)dt",
+      "theory": "Auto-correlation reveals hidden periodicities or patterns within a single signal by comparing it with itself at different points in time. \n\nKey Property:\nThe auto-correlation function always has its maximum value at zero delay (\\tau=0), because a signal is most similar to itself when not shifted at all. This maximum value represents the **Signal Power** (or energy).\n\nPractical Use: Engineers use auto-correlation to detect periodic components in noisy data, such as a repeating heartbeat in an EKG or a hidden clock frequency in a digital data stream."
+    },
+    {
+      "id": "3",
+      "title": "Fourier Series Representation",
+      "content": "Any periodic signal can be represented as:\ng(t) = a_0 + \\sum_{n=1}^\\infty (a_n cos(n\\omega t) + b_n sin(n\\omega t))",
+      "theory": "Fourier Series is the bridge between the **Time Domain** and the **Frequency Domain**. It states that *any* periodic signal, no matter how complex, can be broken down into a sum of simple sine and cosine waves (harmonics).\n\nComponents:\n• **DC Component (a_0)**: The average value of the signal.\n• **Fundamental Frequency**: The first harmonic, which has the same period as the original signal.\n• **Harmonics**: Multiples of the fundamental frequency that add 'shape' (squareness, sharpness) to the waveform.\n\nWithout Fourier Series, we wouldn't have modern radio, WiFi, or MP3 compression."
+    },
+    {
+      "id": "3.1",
+      "title": "Compact Form",
+      "content": "g(t) = \\sum C_n e^{j n \\omega t}",
+      "theory": "The **Complex Exponential Fourier Series** (Compact Form) is the preferred way for engineers to represent signals. Instead of separate sines and cosines, it uses a single complex coefficient C_n for each harmonic.\n\nAdvantages:\n• Combined Magnitude and Phase: |C_n| gives the strength, and \\angle C_n gives the phase shift.\n• Easier Math: Calculating filters or system responses becomes a simple multiplication in the frequency domain rather than complex calculus in the time domain."
+    },
+    {
+      "id": "4",
+      "title": "Fourier Transform",
+      "content": "G(\\omega) = \\int g(t) e^{-j\\omega t} dt",
+      "theory": "While Fourier Series is for periodic signals, the **Fourier Transform** extends this idea to *any* signal (non-periodic, random pulses, etc.). It gives us the 'Spectrum' of the signal.\n\nIntuition:\nIf g(t) tells you 'what' happened at every second, G(\\omega) tells you 'what frequencies' were playing throughout the entire sound. It is like the 'sheet music' for a recording.\n\nMathematical Relationship:\nThe Inverse Fourier Transform allows us to perfectly reconstruct the time-domain signal from its frequency spectrum, proving that no information is lost during the transformation."
+    },
+    {
+      "id": "4.1",
+      "title": "Properties of FT",
+      "content": "Lineariy, Time Shifting, Duality, etc.",
+      "theory": "The properties of the Fourier Transform allow us to predict how a signal will change in frequency when we manipulate it in time. These are the 'rules of the game' in signal processing."
+    },
+    {
+      "id": "4.1.1",
+      "title": "Linearity",
+      "content": "a g1(t) + b g2(t) \\leftrightarrow a G1(\\omega) + b G2(\\omega)",
+      "theory": "The Linearity property states that the Fourier Transform of a sum of signals is simply the sum of their individual transforms. \n\nWhy it matters:\nIn communication systems, we often add different signals together (e.g., voice + noise). Linearity ensures we can analyze the spectrum of each component independently and then add the results. This is the foundation of 'Linear Systems' theory."
+    },
+    {
+      "id": "4.1.2",
+      "title": "Time Shifting",
+      "content": "g(t-t_0) \\leftrightarrow G(\\omega)e^{-j\\omega t_0}",
+      "theory": "Shifting a signal in time (delaying it) does *not* change its frequency content (magnitude spectrum), but it *does* change the phase of every frequency component.\n\nPhysical Meaning:\nIf you play a song 5 seconds late, it still sounds like the same song (same frequencies), but every note has a phase delay. This property is vital for understanding 'Phase Distortion' in communication channels."
+    },
+    {
+      "id": "5",
+      "title": "Convolution",
+      "content": "y(t) = g(t) * h(t)",
+      "theory": "Convolution is the mathematical way to calculate how a system (like a filter or a cable) responds to an input signal. It 'smears' the input signal with the system's 'impulse response'.\n\nThe Frequency Domain Shortcut:\nOne of the most powerful results in engineering is that **Convolution in Time = Multiplication in Frequency**. Instead of solving hard integrals, we simply multiply G(\\omega) by the system response H(\\omega)."
+    },
+    {
+      "id": "6",
+      "title": "Distortionless Transmission",
+      "content": "H(\\omega) = K e^{-j\\omega t_d}",
+      "theory": "A 'perfect' communication channel would deliver a signal exactly as it was sent, perhaps with a delay and change in volume, but with no change in shape. This is called distortionless transmission.\n\nConditions for zero distortion:\n1. **Flat Amplitude Response**: All frequencies must be amplified or attenuated by the same amount.\n2. **Linear Phase Response**: All frequencies must experience the same time delay."
+    },
+    {
+      "id": "7",
+      "title": "Group Delay",
+      "content": "t_d = -d\\theta/d\\omega",
+      "theory": "Group delay measures how much each frequency 'group' or packet is delayed by a system. For a system to be distortionless, the group delay should be constant across all frequencies.\n\nProblem:\nIf different frequencies travel at different speeds (as often happens in fiber optics or long cables), the signal 'spreads out' in time, leading to errors in digital data transmission (Inter-Symbol Interference)."
+    },
+    {
+      "id": "8",
+      "title": "Phase Distortion",
+      "content": "Non-linear phase leads to signal distortion.",
+      "theory": "Phase distortion occurs when the phase response of a system is not a linear function of frequency. Even if the magnitude response is perfectly flat, non-linear phase will 'scramble' the signal's shape.\n\nImpact:\nIn voice communication, phase distortion is often unnoticeable to the human ear. However, in digital communication, it is catastrophic because it destroys the sharp edges of binary 1s and 0s."
+    },
+    {
+      "id": "9",
+      "title": "Ideal Filters",
+      "content": "Low Pass, High Pass, Band Pass.",
+      "theory": "An **Ideal Filter** is a mathematical abstraction that perfectly passes a range of frequencies (the passband) and perfectly blocks everything else (the stopband).\n\nWhy 'Ideal'?\nReal physics prevents us from making a filter with 'vertical' walls. Ideal filters serve as a benchmark that engineers try to approach using complex circuit designs."
+    },
+    {
+      "id": "10",
+      "title": "Practical Filters",
+      "content": "Butterworth, Chebyshev, etc.",
+      "theory": "Real-world filters have 'roll-off'—a gradual transition between passing and blocking frequencies. They also introduce some variation (ripple) and delay.\n\nEngineers choose different filter types based on trade-offs:\n• **Butterworth**: Maximize flatness in the passband.\n• **Chebyshev**: Sharper cutoff but with some 'ripple' (wobble) in magnitude."
+    },
+    {
+      "id": "11",
+      "title": "AM Modulation basics",
+      "content": "Modulating a carrier wave with message signal.",
+      "theory": "Amplitude Modulation (AM) is the process of changing the strength (amplitude) of a high-frequency carrier wave according to the information in a low-frequency message signal.\n\nHistory:\nAM was the first method used for broadcast radio. While simple, it is inefficient because most of the power is spent on the 'carrier' which carries no information itself."
+    },
+    {
+      "id": "11.1",
+      "title": "Envelope Detection",
+      "content": "Recovering message from AM signal.",
+      "theory": "Envelope detection is a simple and cheap way to decode AM radio signals. It uses a single diode and a capacitor to 'trace' the outline (the envelope) of the high-frequency waves."
+    },
+    {
+      "id": "12",
+      "title": "Double Sideband (DSB) Modulation",
+      "content": "s(t) = m(t) cos(\\omega_c t)",
+      "theory": "**Double Sideband (DSB)** modulation is the purest form of amplitude modulation where the baseband signal m(t) is directly multiplied by a high-frequency carrier. \n\nKey Attributes:\n• **Spectrum**: It produces two sidebands (upper and lower) around the carrier frequency.\n• **Efficiency**: More power-efficient than standard AM because it removes the large, redundant carrier wave component, though it requires a more complex 'coherent' receiver."
+    },
+    {
+      "id": "13",
+      "title": "Quadrature Amplitude Modulation (QAM)",
+      "content": "Combining two carrier signals in quadrature.",
+      "theory": "**QAM** is a revolutionary technique that allows us to transmit two independent signals over the exact same frequency band without them interfering. \n\nMechanism:\nIt uses two carriers at the same frequency but shifted in phase by 90 degrees (Sine and Cosine). By modulating both, we double the 'spectral efficiency' of the system. This is the foundation of modern high-speed WiFi and LTE data transmission."
+    },
+    {
+      "id": "14",
+      "title": "Single Sideband (SSB)",
+      "content": "Transmitting only one sideband of the DSB signal.",
+      "theory": "Since the two sidebands in a DSB signal carry identical information, we can save half the bandwidth by filtering one of them out. This is called **Single Sideband (SSB)** modulation.\n\nBenefits:\n• **Bandwidth Savings**: Uses 50% less space in the radio spectrum.\n• **Power Efficiency**: All broadcast power is concentrated into a single, information-rich band.\n\nSSB is the gold standard for long-range amateur radio and maritime communication."
+    },
+    {
+      "id": "15",
+      "title": "Vestigial Sideband (VSB)",
+      "content": "A compromise between SSB and DSB.",
+      "theory": "**Vestigial Sideband (VSB)** is a specially tailored modulation used for television broadcasting. \n\nWhy it exists:\nPerfect SSB filters are impossible to build for video signals which have very low-frequency content. VSB passes one full sideband and a small 'vestige' (leftover part) of the other, making it practical to implement in consumer hardware while still being spectrum-efficient."
+    },
+    {
+      "id": "16",
+      "title": "Frequency Division Multiplexing (FDM)",
+      "content": "Sharing a channel by assigning different frequencies.",
+      "theory": "**FDM** is the technique that allows multiple radio stations to exist simultaneously. Each signal is modulated onto a unique carrier frequency. 'Guard bands' are left between them to prevent overlap (bleeding).\n\nThink of it as a multi-lane highway where each 'car' (signal) has its own dedicated lane (frequency frequency)."
+    },
+    {
+      "id": "17",
+      "title": "Superheterodyne Receiver",
+      "content": "Mixed-signal processing for stable tuning.",
+      "theory": "The **Superheterodyne Receiver** is arguably the most successful circuit in history, found in almost every radio and cell phone today.\n\nThe Problem It Solves:\nBuilding a high-quality filter that can tune to *any* frequency is hard. Instead, the 'Superhet' converts all incoming signals to a single, fixed **Intermediate Frequency (IF)**. This allows the receiver to use high-precision, fixed-frequency filters for maximum clarity and sensitivity."
+    },
+    {
+      "id": "18",
+      "title": "Angle Modulation Fundamentals",
+      "content": "Changing the phase or frequency of the carrier.",
+      "theory": "Unlike AM, which changes the height of the waves, **Angle Modulation** keeps the amplitude constant and instead changes 'when' the waves happen. \n\nMembers:\n1. **Phase Modulation (PM)**: Carrier phase changes with the message.\n2. **Frequency Modulation (FM)**: Carrier frequency changes with the message.\n\nPrimary Benefit: Extreme resistance to noise and static, which is why FM radio sounds so much clearer than AM."
+    },
+    {
+      "id": "19",
+      "title": "Narrowband FM (NBFM)",
+      "content": "FM with small frequency deviation.",
+      "theory": "**Narrowband FM** is a version of FM where the 'wobble' (frequency deviation) is kept very small. \n\nCharacteristics:\nMathematically, it looks very similar to AM, but it provides slightly better noise performance for voice applications like police and taxi radios where high fidelity isn't the priority."
+    },
+    {
+      "id": "20",
+      "title": "Wideband FM (WBFM)",
+      "content": "FM with large frequency deviation.",
+      "theory": "**Wideband FM** is what we use for high-fidelity music broadcasting. By allowing the carrier frequency to swing widely, we create a very wide bandwidth signal that is incredibly immune to electrical interference (like lightning or car ignitions).\n\nTrade-off:\nIt uses a lot of radio spectrum, but it rewards the listener with CD-quality sound."
+    },
+    {
+      "id": "21",
+      "title": "Carson's Rule",
+      "content": "BW = 2 (\\Delta f + f_m)",
+      "theory": "**Carson's Rule** is a famous 'rule of thumb' used by engineers to estimate the actual bandwidth needed to transmit an FM signal. It states that most of the signal power is contained within a bandwidth twice the sum of the peak frequency deviation and the highest message frequency."
+    },
+    {
+      "id": "22",
+      "title": "FM Generation: Direct Method",
+      "content": "Using a Voltage Controlled Oscillator (VCO).",
+      "theory": "In the **Direct Method**, we use a circuit called a **VCO** where the input voltage (the music) directly changes the capacitance or inductance of an oscillator, thus changing its frequency.\n\nPros/Cons:\nIt is simple and produces high deviation, but it can be unstable (the station might 'drift' away from 101.1 MHz)."
+    },
+    {
+      "id": "23",
+      "title": "FM Generation: Indirect (Armstrong)",
+      "content": "Using a crystal oscillator for stability.",
+      "theory": "The **Armstrong Method** (Indirect FM) is the professional way to build a stable FM transmitter. It starts with a highly stable crystal oscillator to create a Narrowband FM signal, then uses 'frequency multipliers' to scale it up to Wideband FM at the desired frequency."
+    },
+    {
+      "id": "24",
+      "title": "FM Demodulation: Zero Crossing",
+      "content": "Detecting frequency by counting zero crossings.",
+      "theory": "FM demodulation requires a circuit that converts frequency changes back into voltage changes. One elegant way is to count how many times the signal crosses 'zero' in a given microsecond. More crossings = higher frequency = higher output voltage."
+    },
+    {
+      "id": "25",
+      "title": "FM Demodulation: Phase Locked Loop (PLL)",
+      "content": "Tracking carrier frequency with a feedback loop.",
+      "theory": "The **PLL** is the most modern and robust way to decode FM. It uses a feedback loop to 'track' the incoming frequency. The error signal required to keep the loop 'locked' is actually the original message (the music). PLLs are highly effective at pulling a signal out of extreme noise."
+    },
+    {
+      "id": "26",
+      "title": "Sampling Theorem (Nyquist)",
+      "content": "f_s \\geq 2 f_m",
+      "theory": "The **Sampling Theorem** is the bridge between the analog and digital worlds. It states that an analog signal can be perfectly reconstructed if it is sampled at a rate at least twice its highest frequency component.\n\nSignificance:\nThis defines the 'Nyquist Rate'. If you sample slower than this, information is lost forever and cannot be recovered by any technology."
+    },
+    {
+      "id": "27",
+      "title": "Aliasing & Anti-aliasing Filters",
+      "content": "Spectral overlap due to undersampling.",
+      "theory": "**Aliasing** occurs when a signal is sampled too slowly, causing high-frequency components to 'disguise' themselves as low frequencies. \n\nSolution:\nEngineers use **Anti-aliasing Filters** (low-pass filters) before sampling to remove any frequency components higher than half the sampling rate, ensuring a 'clean' digital conversion."
+    },
+    {
+      "id": "28",
+      "title": "Pulse Amplitude Modulation (PAM)",
+      "content": "Changing the heights of periodic pulses.",
+      "theory": "**PAM** is the simplest form of pulse modulation. The amplitude of a train of pulses is varied according to the instantaneous value of the analog signal.\n\nTypes:\n• **Natural Sampling**: The pulse tops follow the signal curve.\n• **Flat-top Sampling**: The pulse tops are perfectly flat, which is easier for digital circuits to process but introduces some 'aperture' distortion."
+    },
+    {
+      "id": "29",
+      "title": "Quantization Process",
+      "content": "Converting continuous values to discrete levels.",
+      "theory": "**Quantization** is the process of rounding off an arbitrary analog voltage to the nearest permitted digital level. This is where 'Digital' truly begins.\n\nInevitability:\nBecause we can only have a finite number of levels (e.g., 256 for 8-bit audio), there is always a tiny error between the original voltage and its digital representation."
+    },
+    {
+      "id": "30",
+      "title": "Quantization Noise Power",
+      "content": "N_q = \\Delta^2 / 12",
+      "theory": "The error introduced during quantization behaves like random noise, called **Quantization Noise**. For a uniform quantizer with step size \\Delta, the noise power is constant. To reduce this noise, one must increase the number of quantization levels (more bits)."
+    },
+    {
+      "id": "31",
+      "title": "Pulse Code Modulation (PCM)",
+      "content": "Sampling, Quantization, and Encoding.",
+      "theory": "**PCM** is the standard method for converting analog audio/voice into digital data (used in CDs, WAV files, and phone calls).\n\nSteps:\n1. **Sampler** picks the values.\n2. **Quantizer** rounds them off.\n3. **Encoder** turns those levels into binary 1s and 0s."
+    },
+    {
+      "id": "32",
+      "title": "SQNR in PCM",
+      "content": "SNR_q \\approx 1.76 + 6n dB",
+      "theory": "The **Signal-to-Quantization Noise Ratio (SQNR)** measures the quality of a digital signal. In PCM, for every 1 bit added to each sample, the signal quality improves by 6 dB. This is why 16-bit audio (CD quality) sounds significantly better than 8-bit audio."
+    },
+    {
+      "id": "33",
+      "title": "Companding (A-law & mu-law)",
+      "content": "Compressing then Expanding.",
+      "theory": "**Companding** is a clever trick used in telephone systems. Human hearing is more sensitive to small changes at low volumes. Companding uses a non-linear scale to give more digital levels to quiet sounds and fewer for loud sounds, maintaining high quality for voice while saving bandwidth."
+    },
+    {
+      "id": "34",
+      "title": "Differential PCM (DPCM)",
+      "content": "Predicting the next value and sending the error.",
+      "theory": "**DPCM** is based on the idea that signals (like voice or images) don't change drastically from one sample to the next. Instead of sending the full sample, we 'predict' the next value and only transmit the small 'error' (difference). This saves a massive amount of data bits."
+    },
+    {
+      "id": "35",
+      "title": "Delta Modulation (DM)",
+      "content": "1-bit PCM.",
+      "theory": "**Delta Modulation** is the simplest form of DPCM. It uses only 1 bit per sample to indicate whether the signal is going 'Up' or 'Down' compared to the previous sample. It requires a very high sampling rate but uses extremely simple hardware (a comparator and an integrator)."
+    },
+    {
+      "id": "36",
+      "title": "Slope Overload Distortion",
+      "content": "When signal changes faster than the step size.",
+      "theory": "In Delta Modulation, if the analog signal rises too sharply, the staircase approximation can't keep up. This results in **Slope Overload Distortion**. It's like a person trying to climb a steep mountain with tiny, fixed-size steps."
+    },
+    {
+      "id": "37",
+      "title": "Granular Noise",
+      "content": "Hunting or oscillating around a flat signal.",
+      "theory": "**Granular Noise** happens in Delta Modulation when the analog signal is very flat. The quantizer keeps toggling 'Up' and 'Down' around the signal, creating a small background hiss."
+    },
+    {
+      "id": "38",
+      "title": "Adaptive Delta Modulation (ADM)",
+      "content": "Varying the step size to match signal slope.",
+      "theory": "**ADM** fixes the problems of standard Delta Modulation. If it sees the signal rising fast, it automatically makes the 'steps' bigger to catch up. If the signal is flat, it makes the steps smaller to reduce noise."
+    },
+    {
+      "id": "39",
+      "title": "Time Division Multiplexing (TDM)",
+      "content": "Sharing a channel by interleaving in time.",
+      "theory": "**TDM** is how digital networks carry thousands of conversations on one wire. Each conversation is given a tiny time slot. Because electronics are millions of times faster than human speech, the gaps aren't noticed, and everyone feels they have a dedicated connection."
+    },
+    {
+      "id": "40",
+      "title": "Line Coding: Unipolar NRZ",
+      "content": "1 = High, 0 = Zero.",
+      "theory": "Line codes are the physical shapes of voltage sent over a bit wire. **Unipolar NRZ** is the simplest: a voltage pulse for 1 and no voltage for 0. It is inefficient because it has a 'DC Component' and isn't 'self-clocking'."
+    },
+    {
+      "id": "41",
+      "title": "Polar NRZ Coding",
+      "content": "1 = +V, 0 = -V.",
+      "theory": "**Polar NRZ** uses positive and negative voltages. This is much better than Unipolar because the average voltage stays near zero, which is easier for long cables and transformers to handle."
+    },
+    {
+      "id": "42",
+      "title": "Bipolar (AMI) Coding",
+      "content": "Alternate Mark Inversion.",
+      "theory": "**AMI** is a specialized code where '1's alternate between positive and negative voltages. This allows for simple error detection—if two consecutive '1's have the same polarity, the receiver knows an error occurred."
+    },
+    {
+      "id": "43",
+      "title": "Manchester Coding",
+      "content": "Transition at the middle of each bit.",
+      "theory": "**Manchester Coding** (used in Ethernet) is 'self-clocking'. Instead of a fixed voltage, every bit has a transition in the middle (Low-to-High for 1, High-to-Low for 0). This ensures the receiver never loses its rhythm, even during long strings of zeros."
+    },
+    {
+      "id": "44",
+      "title": "Inter-Symbol Interference (ISI)",
+      "content": "Adjacent pulses blurring into each other.",
+      "theory": "**ISI** is the biggest killer of high-speed digital data. Because real-world wires aren't perfect, they 'stretch' the electrical pulses. If a pulse stretches too far, it spills into the next bit's time slot, making it impossible to tell if a 1 or 0 was sent."
+    },
+    {
+      "id": "45",
+      "title": "Nyquist First Criterion",
+      "content": "Zero ISI at sampling instants.",
+      "theory": "Nyquist discovered that we don't need the *entire* pulse to stay in its lane—we only need it to be exactly zero when we are measuring the *next* bit. This mathematical insight allows us to send data much faster than anyone previously thought possible."
+    },
+    {
+      "id": "46",
+      "title": "Raised Cosine Pulse",
+      "content": "Smoothed pulse shape to minimize ISI.",
+      "theory": "A perfectly rectangular pulse has vertical edges that are impossible to transmit. The **Raised Cosine** pulse is a 'softened' version that is easy to produce and naturally satisfies the Nyquist criterion for zero interference between bits."
+    },
+    {
+      "id": "47",
+      "title": "Roll-off Factor (\\alpha)",
+      "content": "Excess bandwidth over Nyquist filter.",
+      "theory": "The **Roll-off Factor** describes how 'soft' the Raised Cosine pulse is. A higher factor (near 1.0) makes the pulse easier to transmit but uses more bandwidth. Real systems use a compromise (around 0.2 to 0.5)."
+    },
+    {
+      "id": "48",
+      "title": "Eye Patterns",
+      "content": "Visual tool for diagnosing signal quality.",
+      "theory": "Engineers use an oscilloscope to overlay many segments of a digital signal. The resulting image looks like a human eye. A wide, open 'eye' means the signal is clean. A partially closed eye indicates noise and interference (ISI)."
+    },
+    {
+      "id": "49",
+      "title": "Decision Threshold",
+      "content": "Choosing between 1 and 0.",
+      "theory": "The receiver must decide at every clock tick if the voltage represents a 1 or a 0. Usually, the threshold is set halfway between the levels. If the noise is greater than half the distance, an 'Error' occurs."
+    },
+    {
+      "id": "50",
+      "title": "Bit Error Rate (BER)",
+      "content": "Probability of bit errors.",
+      "theory": "**BER** is the ultimate scorecard of a communication system. Factors like low power, high noise, and ISI all increase the BER. Modern systems use advanced math (Error Correction) to recover from these errors."
+    },
+    {
+      "id": "51",
+      "title": "Passband Transmission Basics",
+      "content": "Translating digital bits to high frequencies.",
+      "theory": "While baseband pulses are great for wired connections, we cannot send them through the air or space. **Passband Transmission** modulates a high-frequency carrier (Shift Keying) so the digital data can travel long distances via antenna propagation."
+    },
+    {
+      "id": "52",
+      "title": "Amplitude Shift Keying (ASK)",
+      "content": "1 = Carrier On, 0 = Carrier Off.",
+      "theory": "**ASK** (also known as On-Off Keying) is the digital equivalent of AM. It is easy to implement but highly susceptible to noise spikes that can be mistaken for a '1'. It is rarely used today except in very low-cost remote controls."
+    },
+    {
+      "id": "53",
+      "title": "Frequency Shift Keying (FSK)",
+      "content": "1 = Frequency f1, 0 = Frequency f2.",
+      "theory": "**FSK** switches between two different frequencies. It is extremely robust and is used in classic landline modems, caller ID, and paging systems because it can survive poor-quality channels where other methods fail."
+    },
+    {
+      "id": "54",
+      "title": "Phase Shift Keying (PSK)",
+      "content": "1 = Phase 0, 0 = Phase \\pi.",
+      "theory": "**PSK** (Binary PSK) changes the start-point (phase) of the wave. It is the most power-efficient digital modulation. Because the amplitude and frequency stay constant, it is very resistant to signal fading."
+    },
+    {
+      "id": "55",
+      "title": "Quadrature PSK (QPSK)",
+      "content": "4 Phase levels: 0, \\pi/2, \\pi, 3\\pi/2.",
+      "theory": "**QPSK** is a massive jump in speed. By using 4 different phases, every 'symbol' actually represents 2 bits (00, 01, 10, 11). This allows us to send data twice as fast as BPSK without using any extra bandwidth."
+    },
+    {
+      "id": "56",
+      "title": "M-ary Modulation",
+      "content": "Using M levels to send log2(M) bits per symbol.",
+      "theory": "Modern communications (like 5G or high-speed Cable) use **M-ary Modulation** like 256-QAM. Every wave cycle carries 8 bits of data. This is how we achieve gigabit speeds over the air, though it requires a very strong, clean signal to correctly identify all 256 different possibilities."
+    },
+    {
+      "id": "57",
+      "title": "Constellation Diagrams",
+      "content": "X-Y map of modulation symbols.",
+      "theory": "A **Constellation Diagram** is a visual map where every dot represents a digital symbol's amplitude and phase. For QPSK, the dots form a square. For 64-QAM, they form a dense grid. Engineers use these to instantly see if noise or 'phase jitter' is affecting the system."
+    },
+    {
+      "id": "58",
+      "title": "Signal Space Analysis",
+      "content": "Representing signals as vectors in space.",
+      "theory": "**Signal Space Analysis** is a powerful mathematical tool that treats every signal as a vector. This allows us to use simple geometry to calculate the probability of errors. The further apart the dots on the constellation are, the less likely they are to be confused by noise."
+    },
+    {
+      "id": "59",
+      "title": "Orthonormal Basis Functions",
+      "content": "Building blocks of the signal space.",
+      "theory": "These are the 'internal axes' of our communication system (usually Sine and Cosine). Using the Gram-Schmidt process, we ensure these building blocks are independent (orthogonal) and normalized, simplifying the math of receiver design."
+    },
+    {
+      "id": "60",
+      "title": "Matched Filter",
+      "content": "The optimal receiver for AWGN channel.",
+      "theory": "The **Matched Filter** is a 'secret weapon' in communication. It is a filter specifically shaped to match the incoming signal. It yields the maximum possible Signal-to-Noise Ratio (SNR) at the exact moment of sampling, giving us the lowest possible error rate."
+    },
+    {
+      "id": "61",
+      "title": "Correlation Receiver",
+      "content": "Multiplying and Integrating.",
+      "theory": "A **Correlation Receiver** is mathematically identical to a Matched Filter. It works by 'guessing' which signal was sent (e.g., Template 1 or Template 0) and seeing which one has a higher correlation with the received noisy signal."
+    },
+    {
+      "id": "62",
+      "title": "Differential PSK (DPSK)",
+      "content": "Encoding data in phase *changes*.",
+      "theory": "**DPSK** is a practical version of PSK. Standard PSK requires a perfect reference clock. DPSK instead compares the current bit's phase to the *previous* bit's phase. This makes the receiver much cheaper and easier to build, though it is slightly more sensitive to noise."
+    },
+    {
+      "id": "63",
+      "title": "Minimum Shift Keying (MSK)",
+      "content": "Continuous phase FSK.",
+      "theory": "**MSK** is an advanced form of FSK where the frequency transitions are perfectly smooth. This prevented 'splatter' into other radio bands, making it highly efficient. It was a key technological breakthrough for early digital cellular networks."
+    },
+    {
+      "id": "64",
+      "title": "Gaussian MSK (GMSK)",
+      "content": "MSK with a pre-modulation Gaussian filter.",
+      "theory": "**GMSK** takes MSK and adds a smoothing filter before modulation. This results in the world's most spectral-efficient mobile modulation, used in the GSM protocol to allow millions of users to talk simultaneously in a crowded city."
+    },
+    {
+      "id": "65",
+      "title": "Frequency Hopping (FHSS)",
+      "content": "Rapidly changing carrier frequency.",
+      "theory": "**FHSS** (perfected by actress Hedy Lamarr!) constantly hops across different frequencies. This makes the signal nearly impossible to jam or intercept. It is the core technology behind Bluetooth, allowing your headphones, mouse, and keyboard to all work in the same room without interfering."
+    },
+    {
+      "id": "66",
+      "title": "Direct Sequence (DSSS)",
+      "content": "Spreading the signal with a high-speed code.",
+      "theory": "**DSSS** spreads the signal so thin that it looks like background noise. Only a receiver with the correct 'secret key' (the PN code) can collapse it back into usable data. This provides extreme security and was the backbone of early GPS and 3G networks."
+    },
+    {
+      "id": "67",
+      "title": "CDMA (Code Division Multiple Access)",
+      "content": "Sharing a channel by unique codes.",
+      "theory": "**CDMA** is a 'cocktail party' protocol. Imagine thousands of people in a room speaking different languages. If you know 'language A', you can listen to that person while all other conversations just sound like meaningless babble (noise)."
+    },
+    {
+      "id": "68",
+      "title": "PN Sequences (Pseudo-Noise)",
+      "content": "Deterministic codes that look random.",
+      "theory": "**PN Sequences** are the 'secret keys' of spread spectrum. They are created by math (shifting registers) so they are perfectly repeatable by the receiver but look like completely random static to any hacker trying to spy on the signal."
+    },
+    {
+      "id": "69",
+      "title": "Multipath Interference",
+      "content": "Signals reflecting off buildings and hills.",
+      "theory": "In the real world, radio waves bounce off everything. The receiver gets the direct signal plus dozens of 'echoes' that arrive late. This causes distorted signals and 'dead zones'. This is why your FM car radio might crackle when you stop at a red light."
+    },
+    {
+      "id": "70",
+      "title": "Rayleigh Fading",
+      "content": "Signal drops when direct path is blocked.",
+      "theory": "**Rayleigh Fading** describes the frustrating reality of mobile signal in a city. Because of many reflections and no direct line-of-sight, the signal strength can drop by 1000x just by moving your phone a few inches."
+    },
+    {
+      "id": "71",
+      "title": "Diversity Techniques",
+      "content": "Combating fading with redundancy.",
+      "theory": "Diversity is the 'don't put all your eggs in one basket' rule. Modern phones use **Spatial Diversity** (multiple antennas) so if one antenna is in a dead zone, the other one likely has a strong signal."
+    },
+    {
+      "id": "72",
+      "title": "Rake Receiver",
+      "content": "Gathering echoes to strengthen the signal.",
+      "theory": "Instead of being annoyed by echoes (multipath), the **Rake Receiver** has multiple 'fingers' that catch every echo and add them together. It turns a problem (interference) into a benefit (more power!)."
+    },
+    {
+      "id": "73",
+      "title": "OFDM (Orthogonal FDM)",
+      "content": "Multi-carrier modulation.",
+      "theory": "**OFDM** is the engine of Modern Broadband (4G, 5G, WiFi). It breaks the data into 1000+ tiny parallel streams and sends them on different frequencies. If one frequency gets blocked by a wall, the other 999 still get through."
+    },
+    {
+      "id": "74",
+      "title": "Guard Intervals & Cyclic Prefix",
+      "content": "Protecting OFDM from ISI.",
+      "theory": "Because OFDM pulses are very long, we can add a small 'silence' (Guard Interval) at the start of each one. This allows the echoes from the last pulse to die away before we start reading the new one, completely eliminating ISI problems."
+    },
+    {
+      "id": "75",
+      "title": "Channel Equalization",
+      "content": "Electronic compensation for cable/air defects.",
+      "theory": "An **Equalizer** is like a smart filter that 'undoes' the distortion of a cable. If a long wire muffles the high frequencies, the equalizer boosts them back up. In modern digital systems, this is done by powerful AI-like processors in real-time."
+    },
+    {
+      "id": "76",
+      "title": "Satellite Communication",
+      "content": "Communication links with orbital relays.",
+      "theory": "Satellites act as 'mirrors in the sky'. Because they are thousands of miles away, the main challenge is the **Path Loss** (weak signal) and the **Latency** (the half-second delay you hear on some international calls)."
+    },
+    {
+      "id": "77",
+      "title": "Optical Fiber Basics",
+      "content": "Light-based data transmission.",
+      "theory": "Optical fiber is the 'highway' of the internet. It uses light pulses instead of electricity. Because light has a mind-bogglingly high frequency, one tiny glass thread can carry more data than a thousand copper wires."
+    },
+    {
+      "id": "78",
+      "title": "Source Coding vs Channel Coding",
+      "content": "Compression vs Protection.",
+      "theory": "**Source Coding** (like MP3 or JPEG) removes useless data to make files smaller. **Channel Coding** adds *useful* data (parity) to protect them from errors. It is a delicate balance between efficiency and reliability."
+    },
+    {
+      "id": "79",
+      "title": "Shannon-Hartley Theorem",
+      "content": "C = B log2(1 + SNR)",
+      "theory": "This is the 'Grand Law' of communications. It defines the absolute maximum speed (Capacity) of *any* channel based on its bandwidth and noise level. Even if we had alien technology, we couldn't go faster than this limit."
+    },
+    {
+      "id": "80",
+      "title": "Forward Error Correction (FEC)",
+      "content": "Fixing errors at the receiver.",
+      "theory": "**FEC** allows the receiver to detect *and fix* errors without asking the sender to re-transmit. It's like a person who can perfectly understand what you said even if you cough in the middle of a word."
+    },
+    {
+      "id": "81",
+      "title": "Entropy",
+      "content": "Average information per source symbol.",
+      "theory": "**Entropy** (H) is the fundamental measure of 'uncertainty' or 'surprise'. If a source sends the same letter 'AAAA' every time, the entropy is zero because there's no surprise. If it sends random letters, the entropy is high. It tells us the absolute minimum number of bits needed to represent a message."
+    },
+    {
+      "id": "82",
+      "title": "Mutual Information",
+      "content": "Information shared between input and output.",
+      "theory": "**Mutual Information** (I) tells us how much we learn about the transmitted message by looking at the noisy received signal. If the channel is perfect, Mutual Information equals the source Entropy. If the channel is pure noise, Mutual Information is zero."
+    },
+    {
+      "id": "83",
+      "title": "Huffman Coding",
+      "content": "Optimal variable-length coding.",
+      "theory": "**Huffman Coding** is the logic behind ZIP files. It gives short binary codes to common letters (like 'E' or 'A') and long codes to rare letters (like 'Z' or 'Q'). This saves a massive amount of storage and transmission time."
+    },
+    {
+      "id": "84",
+      "title": "Lempel-Ziv (LZW) Compression",
+      "content": "Dictionary-based universal coding.",
+      "theory": "**LZW** doesn't care about letter frequencies. Instead, it builds a 'dictionary' of common phrases it sees while reading. Every time it sees 'the', it just sends a short index number from the dictionary. This is how GIFs and old-school compression worked."
+    },
+    {
+      "id": "85",
+      "title": "Binary Symmetric Channel (BSC)",
+      "content": "Simple model for bit-flip errors.",
+      "theory": "The **BSC** is a mathematical model where every '1' has a small probability of flipping into a '0' due to noise. It is the 'lab rat' of information theory, used to test and prove how well our error correction codes work."
+    },
+    {
+      "id": "86",
+      "title": "Error Control Coding Basics",
+      "content": "Adding redundancy to survive noise.",
+      "theory": "If you are talking on a bad phone line, you might say 'A as in Alpha' to ensure you are understood. That is **Error Control Coding**. By adding extra, redundant bits, we give the receiver enough clues to fix the mistakes caused by noise."
+    },
+    {
+      "id": "87",
+      "title": "Linear Block Codes (LBC)",
+      "content": "Grouping bits into fixed-size blocks.",
+      "theory": "**LBC** takes a block of message bits (e.g., 4 bits) and adds a set of parity bits (e.g., 3 bits) to create a larger block. The math is based on 'linear algebra', making it extremely fast for computer hardware to encode and decode."
+    },
+    {
+      "id": "88",
+      "title": "Generator Matrix (G)",
+      "content": "C = m G",
+      "theory": "The **Generator Matrix** is the 'formula' for creating code. You multiply your message vector by this matrix to produce the final codeword. It defines the 'personality' and strength of the error correction code."
+    },
+    {
+      "id": "89",
+      "title": "Parity Check Matrix (H)",
+      "content": "H C^T = 0",
+      "theory": "The **Parity Check Matrix** is the 'validator'. When a codeword arrives, the receiver multiplies it by this matrix. If the result is zero, the codeword is perfect. If it's not zero, the result (the Syndrome) tells the receiver exactly which bit flipped."
+    },
+    {
+      "id": "90",
+      "title": "Syndrome Decoding",
+      "content": "Decoding by analyzing the error pattern.",
+      "theory": "**Syndrome Decoding** is the 'detective work' of the receiver. It uses the result of the parity check to look up an 'Error Pattern' in a table and flip the bad bits back to their original state."
+    },
+    {
+      "id": "91",
+      "title": "Hamming Distance & d_min",
+      "content": "Number of differing bits between codewords.",
+      "theory": "The **Hamming Distance** between two binary strings is the number of positions where they differ. The **Minimum Distance (d_min)** of a code tells us its 'defensive strength'. A code with d_min=3 can detect 2 errors and fix 1 error."
+    },
+    {
+      "id": "92",
+      "title": "Hamming Codes (7,4)",
+      "content": "Single error correction code.",
+      "theory": "Created by Richard Hamming, these were the first practical error-correcting codes. The (7,4) version takes 4 bits of data and adds 3 bits of parity. It is famous for its simple, elegant math and is still taught as the foundation of coding theory."
+    },
+    {
+      "id": "93",
+      "title": "Cyclic Codes Basics",
+      "content": "Codes where shifts are also codewords.",
+      "theory": "**Cyclic Codes** are a special class of block codes where shifting the bits of a codeword (circularly) always produces another valid codeword. This 'cyclic' property allows us to use simple 'Shift Registers' in hardware, making them incredibly fast."
+    },
+    {
+      "id": "94",
+      "title": "Generator Polynomial g(x)",
+      "content": "Mathematical shorthand for cyclic codes.",
+      "theory": "In cyclic codes, we treat the bits as coefficients of a **Polynomial**. The 'Generator Polynomial' acts as a 'key'. To encode a message, you simply multiply it by g(x). To check for errors, you divide the received message by g(x) and look for a remainder."
+    },
+    {
+      "id": "95",
+      "title": "Cyclic Redundancy Check (CRC)",
+      "content": "The 'Gold Standard' for error detection.",
+      "theory": "**CRC** is used in every ZIP file, every Ethernet packet, and every hard drive. It is incredibly efficient at detecting 'burst errors' (when a bunch of bits flip at once). If you've ever seen a 'CRC Error' on your computer, this is the math that caught it."
+    },
+    {
+      "id": "96",
+      "title": "BCH Codes",
+      "content": "Powerful multi-error correcting codes.",
+      "theory": "**BCH Codes** are a general class of cyclic codes that can fix multiple errors. They are used in SSDs and satellite links. You can specifically design a BCH code to fix exactly 2, 5, or even 10 errors per block depending on how much noise you expect."
+    },
+    {
+      "id": "97",
+      "title": "Reed-Solomon (RS) Codes",
+      "content": "Non-binary block codes for burst errors.",
+      "theory": "**Reed-Solomon** codes don't work on individual bits; they work on 'symbols' (groups of bits). They are incredibly robust against 'burst errors' (like a smudge on a DVD or a scratch on a QR code). One RS code can fix a whole sequence of flipped bits easily."
+    },
+    {
+      "id": "98",
+      "title": "Convolutional Codes",
+      "content": "Coding with memory/history.",
+      "theory": "Unlike block codes, **Convolutional Codes** don't have fixed starts and ends. They process a continuous stream of bits, where the current parity bit depends on the current data plus the previous few bits. This 'memory' makes them extremely powerful for deep space communication."
+    },
+    {
+      "id": "99",
+      "title": "Trellis Diagrams",
+      "content": "Visual path of a convolutional code.",
+      "theory": "A **Trellis Diagram** shows every possible state of the encoder over time. Every bit sent is a 'path' through the trellis. This visual tool allows us to use advanced 'shortest path' algorithms to find the original message even if most bits are corrupted."
+    },
+    {
+      "id": "100",
+      "title": "The Viterbi Algorithm",
+      "content": "Finding the most likely path through a trellis.",
+      "theory": "The **Viterbi Algorithm** is the 'Holy Grail' of decoding. It looks at the whole received stream and finds the path through the trellis that is most similar to what was received. It is used in almost every modem and satellite receiver to achieve near-perfect performance."
+    },
+    {
+      "id": "101",
+      "title": "Free Distance (d_free)",
+      "content": "The strength of a convolutional code.",
+      "theory": "**Free Distance** is the convolutional equivalent of Minimum Distance. A higher d_free means the code is more resistant to noise. Engineers spend decades researching new 'trellis shapes' to maximize this distance."
+    },
+    {
+      "id": "102",
+      "title": "Turbo Codes",
+      "content": "Parallel concatenated codes.",
+      "theory": "**Turbo Codes** (the 'Ferrari' of coding) use two encoders and 'loops' the data back and forth between them multiple times. This 'Iterative' process allowed us to actually reach the Shannon Limit for the first time in history, making 4G and 5G possible."
+    },
+    {
+      "id": "103",
+      "title": "Low-Density Parity-Check (LDPC)",
+      "content": "Graph-based codes for high speeds.",
+      "theory": "**LDPC** codes use a massive, sparse matrix (mostly zeros). They are solved using a 'Belief Propagation' algorithm on a graph. LDPC is the core of 5G data channels because it is incredibly fast and efficient for massive amounts of data."
+    },
+    {
+      "id": "104",
+      "title": "Interleaving",
+      "content": "Scrambling bits to defeat burst noise.",
+      "theory": "Noise in the real world often comes in 'bursts' (like a lightning strike). **Interleaving** scrambles the bits before sending them. A burst of noise might destroy 10 bits in a row, but when the receiver unscrambles them, those 10 errors are spread out, making it easy for the error correction to fix them."
+    },
+    {
+      "id": "105",
+      "title": "Trellis Coded Modulation (TCM)",
+      "content": "Merging coding and modulation.",
+      "theory": "Traditionally, we added parity bits separately from modulation. **TCM** combines them into one step. By cleverly choosing which dot on the constellation map corresponds to which bit sequence, we get better performance without using any extra bandwidth."
+    },
+    {
+      "id": "106",
+      "title": "ARQ (Automatic Repeat Request)",
+      "content": "If it's broken, ask for it again.",
+      "theory": "**ARQ** is the simplest 'error correction'. The receiver checks the CRC; if it fails, it sends a message 'NACK' to the sender saying 'I didn't get that, please send it again'. This is how TCP (the internet) works."
+    },
+    {
+      "id": "107",
+      "title": "Stop-and-Wait ARQ",
+      "content": "Wait for ACK after every packet.",
+      "theory": "The simplest ARQ. Send one packet, wait for a 'thumbs up' (ACK), then send another. It's very slow because the sender spends most of its time waiting, especially over long distances."
+    },
+    {
+      "id": "108",
+      "title": "Go-Back-N ARQ",
+      "content": "Sending multiple packets without waiting.",
+      "theory": "**Go-Back-N** is much faster. The sender keeps blasting packets. If the receiver misses one (e.g., packet #5), the sender goes back and re-transmits everything starting from #5. It's great for noisy lines where errors are rare."
+    },
+    {
+      "id": "109",
+      "title": "Selective Repeat ARQ",
+      "content": "Only re-transmitting the failed packets.",
+      "theory": "The most efficient ARQ. If packet #5 is lost, the receiver keeps all the other packets and just asks for *only* #5 to be sent again. It requires more memory in the receiver but is the most advanced method used in modern high-speed data networks."
+    },
+    {
+      "id": "110",
+      "title": "Hybrid ARQ (HARQ)",
+      "content": "Combining FEC and ARQ.",
+      "theory": "**HARQ** is the ultimate reliability system used in LTE/5G. It first tries to fix errors using FEC. If it can't, it asks for a re-transmission. But it doesn't throw away the 'broken' first packet—it saves it and combines it with the re-transmitted one to get a 'super-clear' signal."
+    },
+    {
+      "id": "111",
+      "title": "Information Capacity of Fading Channels",
+      "content": "Communication in unpredictable environments.",
+      "theory": "In mobile comms, the channel capacity keeps changing as you move. Engineers use 'Adaptive Modulation' to slow down the speed when the signal is weak and speed it up when you're standing right next to the cell tower."
+    },
+    {
+      "id": "112",
+      "title": "Source Coding Theorem",
+      "content": "Lower bound on data compression.",
+      "theory": "Shannon's first theorem states that you can't compress a signal smaller than its entropy. It defines the 'brick wall' for ZIP, MP3, and Netflix compression engineers."
+    },
+    {
+      "id": "113",
+      "title": "The Future: 6G and Terahertz",
+      "content": "The next frontier of communication.",
+      "theory": "As we move toward **6G**, we are looking at 'Terahertz' frequencies that can carry trillions of bits per second. We are also integrating AI into the 'physical layer' so the modem can 'learn' the best way to transmit through your specific house."
+    },
+    {
+      "id": "114",
+      "title": "Review: Summary of ADC",
+      "content": "Everything from Signals to Coding.",
+      "theory": "We've covered the entire journey of information: from its raw analog form, through its frequency spectrum, its transformation into digital bits, its modulation onto high-frequency waves, and finally the advanced math used to protect it from the chaos of the real world. You are now equipped to understand how every 'pulse' and 'wave' connects the world."
+    }
+  ]
+}

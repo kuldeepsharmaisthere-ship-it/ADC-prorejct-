@@ -1,5 +1,5 @@
 {
-  "name": "circuit-mind",
+  "name": "my-app",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,18 +9,45 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.2.2",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "@ai-sdk/google": "^3.0.60",
+    "@ai-sdk/openai": "^3.0.52",
+    "@ai-sdk/react": "^3.0.155",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.0",
+    "@types/three": "^0.183.1",
+    "ai": "^6.0.153",
+    "chart.js": "^4.4.0",
+    "clsx": "^2.1.1",
+    "d3": "^7.8.5",
+    "framer-motion": "^12.38.0",
+    "glsl-noise": "^0.0.0",
+    "katex": "^0.16.45",
+    "lucide-react": "^1.7.0",
+    "next": "15.1.0",
+    "react": "^19.0.0",
+    "react-chartjs-2": "^5.2.0",
+    "react-dom": "^19.0.0",
+    "react-katex": "^3.1.0",
+    "react-markdown": "^10.1.0",
+    "recharts": "^3.8.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "tailwind-merge": "^3.5.0",
+    "three": "^0.183.2",
+    "zod": "^4.3.6",
+    "zustand": "^4.4.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
+    "@types/katex": "^0.16.8",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/react-katex": "^3.0.4",
+    "autoprefixer": "^10.4.14",
     "eslint": "^9",
-    "eslint-config-next": "16.2.2",
-    "tailwindcss": "^4",
+    "eslint-config-next": "15.1.0",
+    "postcss": "^8.4.24",
+    "tailwindcss": "^3.4.1",
     "typescript": "^5"
   }
 }
